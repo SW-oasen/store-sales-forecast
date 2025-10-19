@@ -1,0 +1,106 @@
+feature,importance_mean,importance_std
+roll28_mean,686.9352604222357,2.005496029544389
+roll7_mean,644.1820230605764,5.058807686918729
+roll7_std,233.86492911102107,0.9421433435807214
+promo_roll7,136.35155523408002,0.8175606015614989
+roll28_std,119.47905307420763,0.6439821506766402
+lag_7,119.1407517964451,1.6644984223933061
+onpromotion,49.1489858993051,0.44161662063275336
+weekofyear,17.494428078296437,0.13195290095809084
+lag_1,16.48871932660427,1.2511929501579595
+month,16.091002032560255,0.22069722220673718
+oil_roll7,2.642130277449837,0.2449808880284859
+store_nbr_16,0.0,0.0
+store_nbr_17,0.0,0.0
+year,0.0,0.0
+is_holiday,0.0,0.0
+store_nbr_1,0.0,0.0
+is_weekend,0.0,0.0
+store_nbr_4,0.0,0.0
+store_nbr_5,0.0,0.0
+store_nbr_2,0.0,0.0
+store_nbr_3,0.0,0.0
+store_nbr_6,0.0,0.0
+store_nbr_7,0.0,0.0
+store_nbr_9,0.0,0.0
+store_nbr_8,0.0,0.0
+store_nbr_20,0.0,0.0
+store_nbr_21,0.0,0.0
+store_nbr_10,0.0,0.0
+store_nbr_11,0.0,0.0
+store_nbr_12,0.0,0.0
+store_nbr_13,0.0,0.0
+store_nbr_14,0.0,0.0
+store_nbr_15,0.0,0.0
+store_nbr_22,0.0,0.0
+store_nbr_23,0.0,0.0
+store_nbr_18,0.0,0.0
+store_nbr_19,0.0,0.0
+store_nbr_27,0.0,0.0
+store_nbr_26,0.0,0.0
+store_nbr_25,0.0,0.0
+store_nbr_24,0.0,0.0
+family_BABY CARE,0.0,0.0
+family_BEAUTY,0.0,0.0
+family_BEVERAGES,0.0,0.0
+family_BOOKS,0.0,0.0
+store_nbr_28,0.0,0.0
+store_nbr_29,0.0,0.0
+store_nbr_30,0.0,0.0
+store_nbr_31,0.0,0.0
+store_nbr_32,0.0,0.0
+store_nbr_33,0.0,0.0
+store_nbr_34,0.0,0.0
+store_nbr_35,0.0,0.0
+store_nbr_36,0.0,0.0
+store_nbr_37,0.0,0.0
+store_nbr_38,0.0,0.0
+store_nbr_39,0.0,0.0
+store_nbr_40,0.0,0.0
+store_nbr_41,0.0,0.0
+store_nbr_42,0.0,0.0
+store_nbr_43,0.0,0.0
+store_nbr_44,0.0,0.0
+store_nbr_45,0.0,0.0
+store_nbr_46,0.0,0.0
+store_nbr_47,0.0,0.0
+store_nbr_48,0.0,0.0
+store_nbr_49,0.0,0.0
+store_nbr_50,0.0,0.0
+store_nbr_51,0.0,0.0
+store_nbr_52,0.0,0.0
+store_nbr_53,0.0,0.0
+store_nbr_54,0.0,0.0
+family_AUTOMOTIVE,0.0,0.0
+family_HOME APPLIANCES,0.0,0.0
+family_HOME CARE,0.0,0.0
+family_LADIESWEAR,0.0,0.0
+family_LAWN AND GARDEN,0.0,0.0
+family_BREAD/BAKERY,0.0,0.0
+family_CELEBRATION,0.0,0.0
+family_CLEANING,0.0,0.0
+family_DAIRY,0.0,0.0
+family_DELI,0.0,0.0
+family_EGGS,0.0,0.0
+family_FROZEN FOODS,0.0,0.0
+family_GROCERY I,0.0,0.0
+family_GROCERY II,0.0,0.0
+family_HARDWARE,0.0,0.0
+family_HOME AND KITCHEN I,0.0,0.0
+family_HOME AND KITCHEN II,0.0,0.0
+family_PERSONAL CARE,0.0,0.0
+family_PET SUPPLIES,0.0,0.0
+family_PLAYERS AND ELECTRONICS,0.0,0.0
+family_POULTRY,0.0,0.0
+family_LINGERIE,0.0,0.0
+"family_LIQUOR,WINE,BEER",0.0,0.0
+family_MAGAZINES,0.0,0.0
+family_MEATS,0.0,0.0
+family_PREPARED FOODS,0.0,0.0
+family_PRODUCE,0.0,0.0
+family_SCHOOL AND OFFICE SUPPLIES,0.0,0.0
+family_SEAFOOD,0.0,0.0
+dow,-2.398902162367108,1.1978495001445604
+promo_roll28,-18.077267673203096,0.5589002844929972
+lag_14,-127.92479167018462,0.795166226820016
+lag_28,-129.58824780531984,0.9257325543722145

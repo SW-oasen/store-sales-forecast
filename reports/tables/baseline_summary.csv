@@ -1,0 +1,4 @@
+model,RMSE,MAE,MAPE%,sMAPE%
+seasonal_naive,320.743,85.109,7172959.774,41.101
+global_ml_hgb,238.267,63.892,16715915.818,58.299
+sarimax_topK_weighted,1852.974,1451.212,14.24,13.181

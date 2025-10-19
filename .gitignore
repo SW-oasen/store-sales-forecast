@@ -1,0 +1,86 @@
+# Store Sales Forecasting Portfolio - .gitignore
+
+# ==============================================
+# LARGE DATA FILES - Use Kaggle links instead
+# ==============================================
+data/train.csv
+data/train_clean.csv
+data/transactions.csv
+
+# Keep small essential data files:
+# data/test.csv
+# data/stores.csv
+# data/oil.csv  
+# data/holidays_events.csv
+# data/sample_submission.csv
+
+# ==============================================
+# LARGE FILES - GitHub size limits
+# ==============================================
+# Power BI file too large for GitHub (100.20 MB > 100 MB limit)
+dashboards/store-sales-forecast.pbix
+
+# ==============================================
+# LARGE GENERATED REPORTS & FEATURES
+# ==============================================
+# Huge intermediate feature engineering files
+reports/tables/features_full.csv
+reports/tables/features_model_ready.csv
+
+# Large prediction outputs (keep smaller summary files)
+reports/tables/flaml_predictions_holdout.csv
+reports/tables/predictions_holdout_saved_model.csv
+reports/tables/pred_*.csv
+
+# Large HTML visualizations (keep PNG/screenshots)
+reports/figures/*.html
+
+# ==============================================
+# PYTHON ENVIRONMENT & CACHE
+# ==============================================
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# ==============================================
+# OS & EDITOR FILES
+# ==============================================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# VS Code
+.vscode/
+
+# ==============================================
+# intermediate files to IGNORE
+# ==============================================
+# Intermediate guide files
+dashboard/guide/*
+
+# ==============================================
+# KEEP THESE PORTFOLIO ESSENTIALS:
+# ==============================================
+# ✅ README files
+# ✅ All Jupyter notebooks (6MB)
+# ✅ Small model files (28MB)
+# ✅ Dashboard files & Power BI analysis (102MB)
+# ✅ Small summary CSV files
+# ✅ requirements.txt
+# ✅ Key performance metrics and charts

@@ -1,0 +1,75 @@
+
+EXPERIMENT OVERVIEW
+================================================================================
+Dataset Size:
+  - Training:   2,799,522 records (2013-01-29 to 2017-05-22)
+  - Validation: 49,896 records (2017-05-23 to 2017-06-19)
+  - Holdout:    101,574 records (2017-06-20 to 2017-08-15)
+
+Features: 
+  - Original: 20 (18 numeric + 2 categorical)
+  - After Preprocessing: 105 (one-hot encoded)
+
+================================================================================
+FLAML AUTOML CONFIGURATION
+================================================================================
+Framework: FLAML (Microsoft Research)
+Time Budget: 600s (10 minutes)
+Metric: RMSE
+Estimators Tested: xgboost, lgbm, rf, extra_tree, xgb_limitdepth
+
+================================================================================
+FLAML RESULTS
+================================================================================
+Best Estimator: xgb_limitdepth
+Training Time: 768.74s
+Best Config: {'n_estimators': 2757, 'max_depth': 6, 'min_child_weight': np.float64(0.14619227102979795), 'learnin...
+
+Validation Performance:
+  • RMSE:  239.93
+  • MAE:   64.57
+  • R²:    0.9700
+
+Holdout Performance:
+  • RMSE:  219.82
+  • MAE:   59.61
+  • RMSLE: 0.6117
+  • sMAPE: 69.22%
+  • MAPE:  55.48%
+  • R²:    0.9712
+
+================================================================================
+KEY INSIGHTS
+================================================================================
+✓ FLAML automatically selected xgb_limitdepth as the best algorithm
+✓ Training completed in 768.74s (efficient optimization)
+✓ Holdout RMSE: 219.82 - strong predictive performance
+✓ R² Score: 0.9712 - explains 97.12% of variance
+✓ Feature importance analysis available for interpretation
+
+================================================================================
+OUTPUTS GENERATED
+================================================================================
+Models:
+  • flaml_automl_model.joblib
+  • flaml_automl_metadata.json
+
+Predictions:
+  • flaml_predictions_holdout.csv
+
+Performance Analysis:
+  • flaml_performance_by_store.csv
+  • flaml_performance_by_family.csv
+  • flaml_performance_by_sales_range.csv
+  • flaml_vs_baseline_comparison.csv
+
+Visualizations:
+  • flaml_predictions.png
+  • flaml_feature_importance.png
+  • flaml_time_series_predictions.html
+  • flaml_error_distribution.html
+  • flaml_performance_by_family.png
+  • flaml_error_heatmap.png
+  • flaml_metrics_comparison.png
+
+================================================================================

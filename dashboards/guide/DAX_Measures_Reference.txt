@@ -1,0 +1,366 @@
+// ========================================
+// DAX MEASURES FOR STORE SALES FORECASTING
+// Power BI Dashboard
+// ========================================
+
+// Copy and paste these measures into Power BI Desktop
+// Create a dedicated table called "_Measures" to store them
+
+
+// ========================================
+// 1. CORE PERFORMANCE METRICS
+// ========================================
+
+Total_Actual_Sales = SUM(flaml_predictions_holdout[sales])
+
+Total_Predicted_Sales = SUM(flaml_predictions_holdout[predicted_sales])
+
+RMSE = 
+    SQRT(AVERAGE(flaml_predictions_holdout[Squared_Error]))
+
+MAE = 
+    AVERAGE(flaml_predictions_holdout[Absolute_Error])
+
+MAPE = 
+    AVERAGEX(
+        FILTER(flaml_predictions_holdout, flaml_predictions_holdout[sales] > 0),
+        ABS(flaml_predictions_holdout[sales] - flaml_predictions_holdout[predicted_sales]) 
+        / flaml_predictions_holdout[sales]
+    ) * 100
+
+R_Squared = 
+    VAR SSres = SUMX(flaml_predictions_holdout, POWER([sales] - [predicted_sales], 2))
+    VAR MeanActual = AVERAGE(flaml_predictions_holdout[sales])
+    VAR SStot = SUMX(flaml_predictions_holdout, POWER([sales] - MeanActual, 2))
+    RETURN 
+        1 - DIVIDE(SSres, SStot, 0)
+
+RMSLE = 
+    SQRT(
+        AVERAGEX(
+            flaml_predictions_holdout,
+            POWER(LOG(1 + [predicted_sales]) - LOG(1 + [sales]), 2)
+        )
+    )
+
+
+// ========================================
+// 2. PREDICTION ACCURACY METRICS
+// ========================================
+
+Accuracy_Percentage = 
+    (1 - [MAPE] / 100) * 100
+
+Predictions_Within_10pct = 
+    CALCULATE(
+        COUNTROWS(flaml_predictions_holdout),
+        flaml_predictions_holdout[Percentage_Error] <= 10
+    )
+
+Predictions_Within_20pct = 
+    CALCULATE(
+        COUNTROWS(flaml_predictions_holdout),
+        flaml_predictions_holdout[Percentage_Error] <= 20
+    )
+
+Total_Predictions = COUNTROWS(flaml_predictions_holdout)
+
+Accuracy_Rate_10pct = 
+    DIVIDE([Predictions_Within_10pct], [Total_Predictions], 0) * 100
+
+Accuracy_Rate_20pct = 
+    DIVIDE([Predictions_Within_20pct], [Total_Predictions], 0) * 100
+
+
+// ========================================
+// 3. BIAS AND ERROR ANALYSIS
+// ========================================
+
+Mean_Residual = AVERAGE(flaml_predictions_holdout[Residual])
+
+Mean_Absolute_Residual = AVERAGE(flaml_predictions_holdout[Absolute_Error])
+
+Forecast_Bias = 
+    SWITCH(TRUE(),
+        [Mean_Residual] > 5, "Over-forecasting",
+        [Mean_Residual] < -5, "Under-forecasting",
+        "Unbiased")
+
+Median_Absolute_Error = 
+    MEDIAN(flaml_predictions_holdout[Absolute_Error])
+
+95th_Percentile_Error = 
+    PERCENTILE.INC(flaml_predictions_holdout[Absolute_Error], 0.95)
+
+Max_Error = MAX(flaml_predictions_holdout[Absolute_Error])
+
+Min_Error = MIN(flaml_predictions_holdout[Absolute_Error])
+
+
+// ========================================
+// 4. TIME INTELLIGENCE MEASURES
+// ========================================
+
+Sales_Previous_Period = 
+    CALCULATE(
+        [Total_Actual_Sales],
+        DATEADD(flaml_predictions_holdout[date], -1, MONTH)
+    )
+
+Sales_Growth_Pct = 
+    DIVIDE(
+        [Total_Actual_Sales] - [Sales_Previous_Period],
+        [Sales_Previous_Period],
+        0
+    ) * 100
+
+Sales_YTD = 
+    TOTALYTD(
+        SUM(flaml_predictions_holdout[sales]),
+        flaml_predictions_holdout[date]
+    )
+
+Sales_MTD = 
+    TOTALMTD(
+        SUM(flaml_predictions_holdout[sales]),
+        flaml_predictions_holdout[date]
+    )
+
+Daily_Average_Sales = 
+    DIVIDE(
+        [Total_Actual_Sales],
+        DISTINCTCOUNT(flaml_predictions_holdout[date])
+    )
+
+Weekly_Average_Sales = 
+    DIVIDE(
+        [Total_Actual_Sales],
+        DISTINCTCOUNT(flaml_predictions_holdout[Week])
+    )
+
+
+// ========================================
+// 5. SEGMENTED PERFORMANCE METRICS
+// ========================================
+
+Avg_MAE_By_Store = 
+    AVERAGEX(
+        VALUES(flaml_predictions_holdout[store_nbr]),
+        [MAE]
+    )
+
+Avg_MAE_By_Family = 
+    AVERAGEX(
+        VALUES(flaml_predictions_holdout[family]),
+        [MAE]
+    )
+
+Best_Performing_Store = 
+    TOPN(
+        1,
+        VALUES(flaml_predictions_holdout[store_nbr]),
+        [MAE],
+        ASC
+    )
+
+Worst_Performing_Store = 
+    TOPN(
+        1,
+        VALUES(flaml_predictions_holdout[store_nbr]),
+        [MAE],
+        DESC
+    )
+
+
+// ========================================
+// 6. CONDITIONAL FORMATTING HELPERS
+// ========================================
+
+MAPE_Color = 
+    SWITCH(TRUE(),
+        [MAPE] < 10, "Green",
+        [MAPE] < 20, "Yellow",
+        "Red")
+
+RMSE_Color = 
+    VAR MinRMSE = 50
+    VAR MaxRMSE = 250
+    RETURN
+        SWITCH(TRUE(),
+            [RMSE] < MinRMSE, "Green",
+            [RMSE] < MaxRMSE, "Yellow",
+            "Red")
+
+R2_Color = 
+    SWITCH(TRUE(),
+        [R_Squared] >= 0.9, "Green",
+        [R_Squared] >= 0.7, "Yellow",
+        "Red")
+
+Accuracy_Icon = 
+    SWITCH(TRUE(),
+        [Accuracy_Percentage] >= 90, "✓",
+        [Accuracy_Percentage] >= 80, "~",
+        "✗")
+
+
+// ========================================
+// 7. RANKING MEASURES
+// ========================================
+
+Store_Rank_By_Accuracy = 
+    RANKX(
+        ALL(flaml_predictions_holdout[store_nbr]),
+        [MAE],
+        ,
+        ASC,
+        Dense
+    )
+
+Family_Rank_By_Accuracy = 
+    RANKX(
+        ALL(flaml_predictions_holdout[family]),
+        [MAE],
+        ,
+        ASC,
+        Dense
+    )
+
+Store_Rank_By_Sales = 
+    RANKX(
+        ALL(flaml_predictions_holdout[store_nbr]),
+        [Total_Actual_Sales],
+        ,
+        DESC,
+        Dense
+    )
+
+
+// ========================================
+// 8. COMPARATIVE MEASURES (MODELS)
+// ========================================
+
+// Note: Requires multiple prediction tables
+// Example for comparing FLAML vs Manual models
+
+FLAML_RMSE = 
+    CALCULATE(
+        [RMSE],
+        flaml_vs_baseline_comparison[Model] = "FLAML AutoML"
+    )
+
+Manual_RMSE = 
+    CALCULATE(
+        [RMSE],
+        flaml_vs_baseline_comparison[Model] = "Manual XGBoost"
+    )
+
+RMSE_Improvement_Pct = 
+    DIVIDE(
+        [Manual_RMSE] - [FLAML_RMSE],
+        [Manual_RMSE],
+        0
+    ) * 100
+
+Best_Model = 
+    TOPN(
+        1,
+        VALUES(flaml_vs_baseline_comparison[Model]),
+        [RMSE],
+        ASC
+    )
+
+
+// ========================================
+// 9. BUSINESS METRICS
+// ========================================
+
+Total_Revenue = 
+    // Assuming average price per unit
+    [Total_Actual_Sales] * 10  // Replace 10 with actual price
+
+Forecast_Value_At_Risk = 
+    // Revenue at risk from forecast errors
+    [MAE] * 10 * [Total_Predictions]
+
+Inventory_Overstock_Risk = 
+    // Units potentially overstocked due to over-forecasting
+    SUMX(
+        FILTER(flaml_predictions_holdout, [predicted_sales] > [sales]),
+        [predicted_sales] - [sales]
+    )
+
+Inventory_Stockout_Risk = 
+    // Units potentially out of stock due to under-forecasting
+    SUMX(
+        FILTER(flaml_predictions_holdout, [sales] > [predicted_sales]),
+        [sales] - [predicted_sales]
+    )
+
+
+// ========================================
+// 10. KPI TARGET TRACKING
+// ========================================
+
+Target_MAPE = 15  // Define your target
+
+MAPE_vs_Target = 
+    [MAPE] - [Target_MAPE]
+
+MAPE_Target_Status = 
+    IF(
+        [MAPE] <= [Target_MAPE],
+        "✓ Met Target",
+        "✗ Missed Target"
+    )
+
+Target_Achievement_Pct = 
+    DIVIDE(
+        [Target_MAPE],
+        [MAPE],
+        0
+    ) * 100
+
+
+// ========================================
+// 11. DYNAMIC TITLES
+// ========================================
+
+Dynamic_Title_Store = 
+    "Store Performance - " & 
+    IF(
+        HASONEVALUE(flaml_predictions_holdout[store_nbr]),
+        "Store " & SELECTEDVALUE(flaml_predictions_holdout[store_nbr]),
+        "All Stores"
+    )
+
+Dynamic_Title_Date = 
+    "Sales Forecast - " & 
+    IF(
+        HASONEVALUE(flaml_predictions_holdout[date]),
+        FORMAT(SELECTEDVALUE(flaml_predictions_holdout[date]), "MMM DD, YYYY"),
+        "All Dates"
+    )
+
+
+// ========================================
+// 12. WHAT-IF PARAMETERS (EXAMPLES)
+// ========================================
+
+// Create a What-If parameter for promotion effect
+// Then use this measure:
+
+Adjusted_Forecast_With_Promotion = 
+    [Total_Predicted_Sales] * (1 + 'Promotion Effect'[Promotion Effect Value] / 100)
+
+
+// ========================================
+// END OF DAX MEASURES
+// ========================================
+
+// USAGE NOTES:
+// 1. Copy relevant measures to your Power BI file
+// 2. Adjust table/column names to match your data model
+// 3. Modify thresholds (e.g., MAPE < 10) based on your business needs
+// 4. Test measures with your specific data
+// 5. Use measure groups to organize in Power BI
