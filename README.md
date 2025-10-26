@@ -1,5 +1,8 @@
 # Store Sales - Time Series Forecasting
 
+## portfolio website on GitHub
+https://sw-oasen.github.io/yuchuan-portfolio/#projects
+
 ## Project Overview
 
 This project aims to forecast sales for thousands of product families sold at Corporation Favorita stores in Ecuador. The goal is to build a reliable time-series model that accurately predicts sales based on historical data and external factors like promotions, holidays, and oil prices.
